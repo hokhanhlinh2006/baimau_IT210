@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="/submit" th:object="${student}" method="post">
+    <input type="text" th:field="*{id}" placeholder="Id sinh viên">
+    <span style="color: red" th:if="${id_error != null}" th:text="${id_error}"></span>
+    <br>
+    <input type="text" th:field="*{name}" placeholder="Tên sinh viên">
+    <span style="color: red" th:if="${name_error != null}" th:text="${name_error}"></span>
+    <br>
+    <input type="text" th:field="*{className}" placeholder="Lớp học">
+    <br>
+    <input type="date" th:field="*{dateOfBirth}" placeholder="Ngày sinh">
+    <button type="submit">Add Student</button>
+</form>
+</body>
+</html>
